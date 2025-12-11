@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA LOSIKA CONSTRUCTION 444 - Full-Spectrum Construction & Maintenance</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the professional look and feel */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        :root {
+            --primary-color: #4D4D4F; /* Gray/Black - Primary Text & Structure */
+            --accent-color: #FF6700; /* Orange - Highlights & CTA */
+            --light-bg: #e5e7eb; /* Light Gray for sections (for contrast) */
+            --whatsapp-color: #25D366; /* Retaining green for branding */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary-color);
+        }
+
+        /* ======================================================= */
+        /* CSS ANIMATIONS (1-10) */
+        /* ======================================================= */
+
+        /* 1. Subtle Moving Background Animation (10s cycle) - Global Background Fallback */
+        @keyframes gradient-move {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* Animation 1: Guaranteed moving background using CSS Gradient */
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -100; /* Deepest layer */
+            
+            background: linear-gradient(135deg, #f7fafc, #ffffff, #d2dce3, #f7fafc); 
+            background-size: 400% 400%;
+            animation: gradient-move 10s ease infinite; 
+        }
+        
+        /* VIDEO BACKGROUND STYLES - APPLIED TO #home */
+        #home {
+            position: relative;
+            overflow: hidden;
+            /* Setting Hero background to transparent to reveal the video/overlay */
+            background-color: transparent !important; 
+        }
+
+        /* 2. Video Background Wrapper for #home (User's Structure) */
+        .video-background-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2; 
+        }
+
+        /* 3. Ensure the video content fills the container without distortion */
+        #home video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* This makes the video behave like a CSS background image */
+        }
+
+        /* 4. The overlay is crucial for contrast */
+        #home .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Dark overlay for contrast */
+            z-index: -1; 
+        }
+        
+        /* 5. General Element Animations (Remaining 9 animations) */
+        @keyframes card-shadow-pulse {
+            0%, 100% { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+            50% { box-shadow: 0 12px 18px -4px rgba(255, 103, 0, 0.5), 0 5px 8px -2px rgba(255, 103, 0, 0.3); } 
+        }
+
+        .service-card-animated {
+            animation: card-shadow-pulse 8s ease-in-out infinite; /* Animation 2 */
+        }
+
+        @keyframes text-glow {
+            0%, 100% { text-shadow: none; opacity: 1; }
+            50% { text-shadow: 0 0 5px rgba(255, 103, 0, 0.5); opacity: 0.98; }
+        }
+        
+        .section-heading-animated {
+            animation: text-glow 12s ease-in-out infinite; /* Animation 3 */
+        }
+        
+        @keyframes cta-pulse {
+            0% { background-color: var(--accent-color); }
+            50% { background-color: #FF8533; } /* Lighter Orange for pulse effect */
+            100% { background-color: var(--accent-color); }
+        }
+
+        .cta-button-animated {
+            animation: cta-pulse 4s infinite alternate; /* Animation 4 */
+        }
+        
+        @keyframes whatsapp-jiggle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1) rotate(2deg); }
+        }
+        .whatsapp-animated {
+            animation: whatsapp-jiggle 5s ease-in-out infinite; /* Animation 5 */
+        }
+
+        @keyframes nav-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-1px); }
+        }
+        .nav-animated {
+            animation: nav-float 7s ease-in-out infinite; /* Animation 6 */
+        }
+        
+        @keyframes logo-color-pulse {
+            0%, 100% { color: var(--accent-color); }
+            50% { color: #FFA55C; } /* Lighter Orange for pulse */
+        }
+        .logo-animated {
+            animation: logo-color-pulse 6s infinite alternate; /* Animation 7 */
+        }
+
+        @keyframes project-lift {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+        .project-card-animated {
+            animation: project-lift 9s ease-in-out infinite; /* Animation 8 */
+        }
+
+        @keyframes testimonial-drift {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(1px); }
+        }
+        .testimonial-drift-animated {
+            animation: testimonial-drift 10s ease-in-out infinite; /* Animation 9 */
+        }
+        
+        @keyframes footer-contact-pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        .footer-contact-animated {
+            animation: footer-contact-pulse 3s infinite alternate; /* Animation 10 */
+        }
+
+
+        .section-heading {
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: inline-block; /* Allows border to hug text width */
+        }
+
+        /* Styling for the testimonial cards (original hover retained) */
+        .testimonial-card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* FIX: Ensure content backgrounds are opaque (white) so the text is readable 
+           against the moving background. */
+        .content-section {
+            background-color: white; 
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* Adding subtle shadow for lift */
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- 1. Moving Background Element (Animation 1: CSS Gradient) -->
+    <div class="animated-background"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Branding in Nav (Reset to standard visible size) -->
+                <div class="flex-shrink-0 flex items-center">
+                    <img src="logo.png" 
+                         alt="BA LOSIKA CONSTRUCTION 444 Logo" 
+                         class="h-10 w-auto md:h-12"
+                         onerror="this.onerror=null; this.src='https://placehold.co/150x48/4D4D4F/FF6700?text=BA+LOSIKA+444';"
+                    >
+                </div>
+                <!-- Desktop Menu: NOW 4 HEADERS! (Animation 6 applied to links) -->
+                <div class="hidden md:flex space-x-8 text-lg">
+                    <a href="#home" class="nav-animated text-gray-600 hover:text-[var(--accent-color)] transition duration-150 font-medium" style="animation-delay: 0.1s;">Home</a>
+                    <a href="#services" class="nav-animated text-gray-600 hover:text-[var(--accent-color)] transition duration-150 font-medium" style="animation-delay: 0.3s;">Services</a>
+                    <a href="#about" class="nav-animated text-gray-600 hover:text-[var(--accent-color)] transition duration-150 font-medium" style="animation-delay: 0.5s;">About Us</a>
+                    <a href="#contact" class="px-4 py-1 text-white bg-[var(--accent-color)] rounded-full hover:bg-orange-600 transition duration-150 font-medium" style="animation-delay: 0.7s;">Contacts</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-[var(--primary-color)] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu (4 Links) -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="text-gray-600 hover:bg-gray-100 hover:text-[var(--accent-color)] block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#services" class="text-gray-600 hover:bg-gray-100 hover:text-[var(--accent-color)] block px-3 py-2 rounded-md text-base font-medium">Services</a>
+                <a href="#about" class="text-gray-600 hover:bg-gray-100 hover:text-[var(--accent-color)] block px-3 py-2 rounded-md text-base font-medium">About Us</a>
+                <a href="#contact" class="block w-full text-center px-4 py-2 mt-2 text-white bg-[var(--accent-color)] rounded-md hover:bg-orange-600 transition duration-150">Contacts</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative overflow-hidden">
+        
+        <!-- HTML structure for the background video element -->
+        <div class="video-background-wrapper">
+            <!-- The video tag itself, pointing to the file and configured for looping/auto-play -->
+            <video autoplay loop muted playsinline id="background-video"> 
+                <source src="background.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <!-- The overlay is crucial for contrast -->
+        <div class="overlay"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40 text-center z-10">
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6">
+                BA LOSIKA: Your Single Source for <span class="text-[var(--accent-color)]">Integrated</span> Solutions
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-300 max-w-3xl mx-auto mb-10">
+                Specializing in general construction, civil engineering, total maintenance, and expansive supply chain management.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#contact" class="px-8 py-3 text-lg font-semibold text-[var(--primary-color)] bg-[var(--accent-color)] rounded-xl hover:bg-orange-600 transition duration-300 transform hover:scale-105 shadow-xl">
+                    Discuss Your Needs
+                </a>
+                <a href="#services" class="px-8 py-3 text-lg font-semibold text-white border-2 border-white rounded-xl hover:bg-white hover:text-[var(--primary-color)] transition duration-300 transform hover:scale-105">
+                    View All Services
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Us Section (Detailed Description) -->
+    <section id="about" class="py-16 sm:py-24 content-section relative z-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Centered Heading (Animation 3) -->
+            <h2 class="section-heading section-heading-animated text-3xl sm:text-4xl mb-8 mx-auto">About BA LOSIKA CONSTRUCTION 444</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 text-gray-700 text-left">
+                <div>
+                    <p class="text-lg mb-6 leading-relaxed">
+                        BA LOSIKA CONSTRUCTION 444 stands as a formidable leader, capable of executing all aspects of construction and supply. We handle Civil Construction (infrastructure, earthworks, specialized utility installation), General Building (from foundations and structural work to advanced roofing systems), and complete Facility Maintenance. Our integrated structure is designed to manage complex projects entirely in-house, ensuring absolute quality control and project efficiency from start to finish.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        We are more than just contractors; we are a total solutions provider. Our Supply Chain Division manages not only construction materials but *all* commercial and operational products needed by our clients. This expansive scope includes expert Plumbing and utility maintenance, specialized services like Paving and Fencing, and professional, certified Cleaning services to ensure long-term asset value and aesthetics. We deliver reliability and comprehensive expertise across every sector.
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <h3 class="text-xl font-semibold text-[var(--primary-color)] border-l-4 border-[var(--accent-color)] pl-3">Our Core Philosophy</h3>
+                    <ul class="list-none space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-[var(--accent-color)] font-extrabold text-2xl mr-3">&raquo;</span>
+                            <p><strong>Comprehensive Expertise</strong>: Covering everything from civil construction and general building to advanced maintenance and roofing.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[var(--accent-color)] font-extrabold text-2xl mr-3">&raquo;</span>
+                            <p><strong>Total Supply Chain</strong>: Providing all materials and products—from building supplies to operational consumables—to streamline procurement.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[var(--accent-color)] font-extrabold text-2xl mr-3">&raquo;</span>
+                            <p><strong>Flawless Maintenance</strong>: Integrating plumbing, cleaning, and general repairs under one reliable, certified contract.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 sm:py-24 bg-[var(--light-bg)] relative z-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Centered Heading Confirmed -->
+            <h2 class="section-heading text-3xl sm:text-4xl mb-12 mx-auto text-center">Our Core Integrated Solutions</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <!-- Service Card 1: Building, Civil & Roofing (Animation 2) -->
+                <!-- Anchor for Supply, Civil, Building -->
+                <div id="supply" class="absolute -mt-16 top-0 invisible"></div>
+                <div id="building" class="absolute -mt-16 top-0 invisible"></div>
+                <div id="civil" class="absolute -mt-16 top-0 invisible"></div>
+                <div class="service-card-animated bg-white p-8 rounded-2xl border-t-4 border-[var(--accent-color)] shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="text-4xl text-[var(--accent-color)] mb-4">
+                        <!-- Icon for Construction -->
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-[var(--primary-color)]">1. Comprehensive Building & Civil Works</h3>
+                    <!-- FIX: Enforce minimum height for alignment -->
+                    <div class="min-h-[150px]"> 
+                        <p class="text-gray-600">Total service for Civil Construction projects, General Building, structural renovations, and expert installation of specialized Roofing systems for durability and compliance.</p>
+                    </div>
+                </div>
+
+                <!-- Service Card 2: Paving, Fencing & Supply (Animation 2) -->
+                <!-- Anchor for Paving -->
+                <div id="paving" class="absolute -mt-16 top-1/3 invisible"></div>
+                 <!-- Anchor for Fencing -->
+                <div id="fencing" class="absolute -mt-16 top-1/3 invisible"></div>
+                <div class="service-card-animated bg-white p-8 rounded-2xl border-t-4 border-[var(--accent-color)] shadow-lg hover:shadow-xl transition duration-300" style="animation-delay: 1.5s;">
+                    <div class="text-4xl text-[var(--accent-color)] mb-4">
+                        <!-- Icon for Paving/Fencing -->
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM12 11h.01"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-[var(--primary-color)]">2. Infrastructure, Supply Chain & Paving</h3>
+                    <!-- FIX: Enforce minimum height for alignment -->
+                    <div class="min-h-[150px]">
+                        <p class="text-gray-600">Specialized Paving and Fencing installation, combined with complete logistics management and Supply of *all* necessary construction and operational products.</p>
+                    </div>
+                </div>
+
+                <!-- Service Card 3: Plumbing, Maintenance & Cleaning (Animation 2) -->
+                <!-- Anchor for Plumbing -->
+                <div id="plumbing" class="absolute -mt-16 bottom-0 invisible"></div>
+                 <!-- Anchor for Maintenance -->
+                <div id="maintenance" class="absolute -mt-16 bottom-0 invisible"></div>
+                <div id="cleaning" class="absolute -mt-16 bottom-0 invisible"></div>
+                <div class="service-card-animated bg-white p-8 rounded-2xl border-t-4 border-[var(--accent-color)] shadow-lg hover:shadow-xl transition duration-300" style="animation-delay: 3s;">
+                    <div class="text-4xl text-[var(--accent-color)] mb-4">
+                        <!-- Icon for Plumbing/Maintenance -->
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h14a2 2 0 012 2v2H3V5zm0 4h18v10a2 2 0 01-2 2H5a2 2 0 01-2-2V9zm4 11a1 1 0 100-2 1 1 0 000 2zm4 0a1 1 0 100-2 1 1 0 000 2zm4 0a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-[var(--primary-color)]">3. Utilities, Maintenance & Cleaning</h3>
+                    <!-- FIX: Enforce minimum height for alignment -->
+                    <div class="min-h-[150px]">
+                        <p class="text-gray-600">Full-service Plumbing and HVAC systems management, long-term facility Maintenance contracts, and professional, reliable Cleaning services for all property types.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 sm:py-24 content-section relative z-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Centered Heading Confirmed -->
+            <h2 class="section-heading text-3xl sm:text-4xl mb-12 mx-auto text-center">Successful Integrated Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Project 1 (Animation 8) -->
+                <div class="project-card-animated bg-gray-50 rounded-2xl overflow-hidden shadow-lg" style="animation-delay: 0.3s;">
+                    <img class="w-full h-48 object-cover" 
+                         src="Retail Store Refurbishment.jpg" 
+                         alt="Commercial retail refurbishment"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/4D4D4F/FF6700?text=Project+Example+A';"
+                    >
+                    <!-- FIX: Enforce minimum height for text consistency -->
+                    <div class="p-6 min-h-[120px]">
+                        <h3 class="text-xl font-semibold text-[var(--primary-color)] mb-2">Retail Store Refurbishment</h3>
+                        <p class="text-gray-600 text-sm">Complete internal and external overhaul, including new commercial plumbing systems and decorative street paving surrounding the premises.</p>
+                    </div>
+                </div>
+                
+                <!-- Project 2 (Animation 8) -->
+                <div class="project-card-animated bg-gray-50 rounded-2xl overflow-hidden shadow-lg" style="animation-delay: 0.6s;">
+                    <img class="w-full h-48 object-cover" 
+                         src="Residential Fencing.jpg" 
+                         alt="Residential security fencing"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/4D4D4F/FF6700?text=Project+Example+B';"
+                    >
+                    <!-- FIX: Enforce minimum height for text consistency -->
+                    <div class="p-6 min-h-[120px]">
+                        <h3 class="text-xl font-semibold text-[var(--primary-color)] mb-2">Multi-Unit Perimeter & Utility</h3>
+                        <p class="text-gray-600 text-sm">Installation of high-security perimeter fencing and comprehensive utility supply, ensuring compliant water and drainage infrastructure for the new complex.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 (Animation 8) -->
+                <div class="project-card-animated bg-gray-50 rounded-2xl overflow-hidden shadow-lg" style="animation-delay: 0.9s;">
+                    <img class="w-full h-48 object-cover" 
+                         src="Industrial Paving.jpg" 
+                         alt="Large industrial lot paving"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/4D4D4F/FF6700?text=Project+Example+C';"
+                    >
+                    <!-- FIX: Enforce minimum height for text consistency -->
+                    <div class="p-6 min-h-[120px]">
+                        <h3 class="text-xl font-semibold text-[var(--primary-color)] mb-2">Warehouse Lot Paving Project</h3>
+                        <p class="text-gray-600 text-sm">Heavy-duty asphalt paving and drainage system installation for a major logistics warehouse, designed for maximum load capacity and longevity.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 sm:py-24 bg-[var(--light-bg)] relative z-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Centered Heading Confirmed -->
+            <h2 class="section-heading text-3xl sm:text-4xl mb-12 mx-auto">Trusted Client Testimonials</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Testimonial 1 (Animation 9) -->
+                <div class="testimonial-card testimonial-drift-animated bg-white p-6 rounded-2xl border-t-2 border-gray-200" style="animation-delay: 0.2s;">
+                    <!-- FIX: Enforce minimum height for testimonial quote -->
+                    <div class="min-h-[120px]">
+                        <p class="text-gray-700 italic mb-4">"Apex is our go-to contractor. Their emergency plumbing response saved us thousands in damage last month, and their team is always professional and thorough."</p>
+                    </div>
+                    <div class="flex items-center">
+                        <img class="h-10 w-10 rounded-full object-cover mr-3" 
+                             src="https://placehold.co/40x40/4D4D4F/FF6700?text=MB" 
+                             alt="Client Avatar"
+                             onerror="this.onerror=null; this.src='https://placehold.co/40x40/4D4D4F/FF6700?text=C1';"
+                        >
+                        <div>
+                            <p class="font-semibold text-[var(--primary-color)]">Marcus B.</p>
+                            <p class="text-sm text-gray-500">Property Manager, Midtown Apartments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 (Animation 9) -->
+                <div class="testimonial-card testimonial-drift-animated bg-white p-6 rounded-2xl border-t-2 border-gray-200" style="animation-delay: 0.4s;">
+                    <!-- FIX: Enforce minimum height for testimonial quote -->
+                    <div class="min-h-[120px]">
+                        <p class="text-gray-700 italic mb-4">"The new perimeter fence and parking lot paving look fantastic. The work was completed precisely on the timeline provided. A truly reliable integrated service provider."</p>
+                    </div>
+                    <div class="flex items-center">
+                        <img class="h-10 w-10 rounded-full object-cover mr-3" 
+                             src="https://placehold.co/40x40/FF6700/4D4D4F?text=LA" 
+                             alt="Client Avatar"
+                             onerror="this.onerror=null; this.src='https://placehold.co/40x40/FF6700/4D4D4F?text=C2';"
+                        >
+                        <div>
+                            <p class="font-semibold text-[var(--primary-color)]">Lia A.</p>
+                            <p class="text-sm text-gray-500">Operations Director, Tech Hub Industrial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 (Animation 9) -->
+                <div class="testimonial-card testimonial-drift-animated bg-white p-6 rounded-2xl border-t-2 border-gray-200" style="animation-delay: 0.6s;">
+                    <!-- FIX: Enforce minimum height for testimonial quote -->
+                    <div class="min-h-[120px]">
+                        <p class="text-gray-700 italic mb-4">"We used Apex for a major office renovation and were impressed by their ability to handle the construction, supply chain, and final finishing touches seamlessly. Excellent communication."</p>
+                    </div>
+                    <div class="flex items-center">
+                        <img class="h-10 w-10 rounded-full object-cover mr-3" 
+                             src="https://placehold.co/40x40/4D4D4F/FF6700?text=RT" 
+                             alt="Client Avatar"
+                             onerror="this.onerror=null; this.src='https://placehold.co/40x40/4D4D4F/FF6700?text=C3';"
+                        >
+                        <div>
+                            <p class="font-semibold text-[var(--primary-color)]">Robert T.</p>
+                            <p class="text-sm text-gray-500">CEO, Digital Ventures Group</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 sm:py-24 content-section relative z-0">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Centered Heading Confirmed -->
+            <h2 class="section-heading text-3xl sm:text-4xl mb-12 mx-auto">Frequently Asked Questions</h2>
+            
+            <div id="faq-container" class="space-y-4">
+                
+                <!-- FAQ Item 1 (Plumbing) -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-lg font-medium text-left text-[var(--primary-color)] hover:bg-gray-100 transition duration-150">
+                        Do you offer 24/7 emergency plumbing services?
+                        <svg class="w-5 h-5 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 border-t border-gray-200 text-left">
+                        <p class="text-gray-600">Yes, we provide emergency call-out plumbing services for our commercial and residential contract clients. Please call our dedicated emergency line outside of normal business hours.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 (Paving) -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-lg font-medium text-left text-[var(--primary-color)] hover:bg-gray-100 transition duration-150">
+                        What types of paving solutions do you specialize in?
+                        <svg class="w-5 h-5 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 border-t border-gray-200 text-left">
+                        <p class="text-gray-600">We specialize in asphalt, concrete, interlocking pavers, and tar surfaces for both heavy-duty industrial lots and decorative residential driveways and walkways.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 (Fencing/Supply) -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-lg font-medium text-left text-[var(--primary-color)] hover:bg-gray-100 transition duration-150">
+                        Do you supply construction materials directly to other contractors?
+                        <svg class="w-5 h-5 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 border-t border-gray-200 text-left">
+                        <p class="text-gray-600">Yes, our supply division provides bulk and specialized construction materials, including everything from timber and steel to advanced piping and fencing components, with flexible delivery options.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section (Replaced old CTA) -->
+    <section id="contact" class="py-16 sm:py-24 bg-[var(--primary-color)] relative z-0">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Centered Heading Confirmed -->
+            <h2 class="section-heading text-4xl font-extrabold text-white mb-4 mx-auto text-center" style="border-bottom-color: white;">Get a Professional Quote</h2>
+            <p class="text-lg text-gray-300 mb-8 text-center">
+                Contact our integrated services team today. Fill out the form below to receive a consultation tailored to your construction or maintenance needs.
+            </p>
+            <form action="#" method="POST" class="space-y-6 p-8 bg-white rounded-xl shadow-2xl">
+                
+                <!-- Name and Email Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="full-name" class="block text-sm font-medium text-[var(--primary-color)] mb-2">Full Name</label>
+                        <input type="text" name="full-name" id="full-name" required
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[var(--accent-color)] focus:border-[var(--accent-color)] transition duration-150">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-[var(--primary-color)] mb-2">Email Address</label>
+                        <input type="email" name="email" id="email" required
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[var(--accent-color)] focus:border-[var(--accent-color)] transition duration-150">
+                    </div>
+                </div>
+
+                <!-- Phone and Service Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-[var(--primary-color)] mb-2">Phone Number</label>
+                        <input type="tel" name="phone" id="phone"
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[var(--accent-color)] focus:border-[var(--accent-color)] transition duration-150">
+                    </div>
+                    <div>
+                        <label for="service" class="block text-sm font-medium text-[var(--primary-color)] mb-2">Primary Service Needed</label>
+                        <select id="service" name="service" required
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[var(--accent-color)] focus:border-[var(--accent-color)] transition duration-150 bg-white">
+                            <option value="">Select a Service</option>
+                            <option value="Construction">General Construction / Renovation</option>
+                            <option value="Plumbing">Plumbing & Utility Services</option>
+                            <option value="Paving">Paving & Concrete Work</option>
+                            <option value="Fencing">Fencing & Perimeter Security</option>
+                            <option value="Maintenance">Facility Maintenance Contract</option>
+                            <option value="Supply">Material Supply</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Message Area -->
+                <div>
+                    <label for="message" class="block text-sm font-medium text-[var(--primary-color)] mb-2">Project Details / Message</label>
+                    <textarea name="message" id="message" rows="4" required
+                              class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[var(--accent-color)] focus:border-[var(--accent-color)] transition duration-150"></textarea>
+                </div>
+
+                <!-- Submit Button (Animation 4) -->
+                <div class="text-center">
+                    <button type="submit" 
+                            class="cta-button-animated w-full md:w-auto inline-block px-10 py-3 text-lg font-bold text-[var(--primary-color)] bg-[var(--accent-color)] rounded-xl hover:bg-orange-600 transition duration-300 transform hover:scale-105 shadow-lg">
+                        Submit Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 relative z-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-[var(--accent-color)]">BA LOSIKA CONSTRUCTION 444</h4>
+                    <p class="text-sm text-gray-400">Total solutions for construction, infrastructure, and facility maintenance.</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition duration-150 text-sm">About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition duration-150 text-sm">Our Services</a></li>
+                        <li><a href="#projects" class="text-gray-400 hover:text-white transition duration-150 text-sm">Recent Projects</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white transition duration-150 text-sm">Testimonials</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info (Animation 10 applied to list items) -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="footer-contact-animated text-gray-400" style="animation-delay: 0.1s;">Email: info@balosika.com</li>
+                        <li class="footer-contact-animated text-gray-400" style="animation-delay: 0.3s;">Phone: (012) 345-6789</li>
+                        <li class="footer-contact-animated text-gray-400" style="animation-delay: 0.5s;">Address: 11 KINGFISHER STREET, POSTMASBURG, 8420</li>
+                    </ul>
+                </div>
+                <!-- Director and Registration Info -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Compliance & Leadership</h4>
+                    <p class="text-sm text-gray-400 mb-2">Director: MOTLHAPING, THAPELO MARCUS</p>
+                    <p class="text-xs text-gray-500 mb-1">Reg. No: 2024/655445/07 555</p>
+                    <p class="text-xs text-gray-500">TAX No: 9159355289</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700 text-center">
+                <p class="text-sm text-gray-500">&copy; 2025 BA LOSIKA CONSTRUCTION 444. All rights reserved. | Website: balosika.co.za</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 2. Floating WhatsApp Button (Bottom Right) (Animation 5) -->
+    <a href="https://wa.me/27733038304" target="_blank" 
+       class="whatsapp-animated fixed bottom-6 right-6 z-50 p-3 rounded-full shadow-2xl bg-transparent transition duration-300 transform hover:scale-110"
+       aria-label="Contact us on WhatsApp">
+        <!-- Increased size slightly: h-12 w-12 -->
+        <img src="whatsapp.png" alt="WhatsApp Icon" class="h-12 w-12" 
+             onerror="this.onerror=null; this.src='https://placehold.co/48x48/25D366/ffffff?text=WA';" />
+    </a>
+
+    <script>
+        // --- Video Playback Attempt ---
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const video = document.getElementById('background-video');
+            if (video) {
+                // Try to force playback after DOM load to satisfy security policies
+                video.play().catch(error => {
+                    console.warn('Video playback failed (Relying on static CSS background now).', error);
+                });
+            }
+        });
+        
+        // JavaScript for Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true' || false;
+            mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('hidden');
+
+            // Toggle icon (optional, Tailwind doesn't auto-handle this)
+            const iconOpen = mobileMenuBtn.querySelector('.block');
+            const iconClose = mobileMenuBtn.querySelector('.hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+        });
+
+        // JavaScript for FAQ Accordion
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('svg');
+
+                // Close other open items
+                document.querySelectorAll('.faq-content').forEach(otherContent => {
+                    if (otherContent !== content && !otherContent.classList.contains('hidden')) {
+                        otherContent.classList.add('hidden');
+                        otherContent.previousElementSibling.querySelector('svg').classList.remove('rotate-180');
+                    }
+                });
+
+                // Toggle the clicked item
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    
+                    // Reset mobile icon state
+                    const iconOpen = mobileMenuBtn.querySelector('.block');
+                    const iconClose = mobileMenuBtn.querySelector('.hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
